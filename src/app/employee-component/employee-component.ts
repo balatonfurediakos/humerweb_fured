@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { EmployeeService } from '../shared/employee-service';
 
 @Component({
   imports: [],
@@ -6,4 +7,21 @@ import { Component } from '@angular/core';
   styleUrl: './employee-component.css',
   templateUrl: './employee-component.html',
 })
-export class EmployeeComponent {}
+export class EmployeeComponent {
+  employeService = inject(EmployeeService)
+
+  ngOnInit(){
+    this.getEmployees()
+  }
+
+  getEmployees(){
+    this.employeService.findAll().subscribe({
+      next: (res:any)=>{
+        console.log(res)
+      }
+  })
+
+  }
+
+
+}
